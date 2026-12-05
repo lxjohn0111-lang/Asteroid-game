@@ -107,6 +107,8 @@ export class HUD {
     this.bombN.textContent = 'x' + this.m.bombsLeft;
     this.bombsEl.classList.remove('bump'); void this.bombsEl.offsetWidth; this.bombsEl.classList.add('bump');
     this.bombsEl.classList.toggle('empty', this.m.bombsLeft <= 0);
+    const tb = document.querySelector('.tc-bomb');
+    if (tb) { tb.innerHTML = `💣<small>${this.m.bombsLeft}</small>`; tb.classList.toggle('empty', this.m.bombsLeft <= 0); }
   }
   pulseMoney() { this.moneyBox.classList.remove('pulse'); void this.moneyBox.offsetWidth; this.moneyBox.classList.add('pulse'); }
   flashTimer() { this.timerBox.classList.remove('bonus'); void this.timerBox.offsetWidth; this.timerBox.classList.add('bonus'); }

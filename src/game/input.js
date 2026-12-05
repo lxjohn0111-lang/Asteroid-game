@@ -46,6 +46,8 @@ export class Input {
     const jet = tc.querySelector('.tc-jet'), bomb = tc.querySelector('.tc-bomb');
     let stickId = null, digId = null; let sx = 0, sy = 0;
     const showTouch = () => { if (!this.isTouch) { this.isTouch = true; document.body.classList.add('is-touch'); } };
+    // phones & tablets: switch to touch layout straight away, not on first tap
+    if (window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) showTouch();
     stick.addEventListener('touchstart', (e) => { first(); showTouch(); const t = e.changedTouches[0]; stickId = t.identifier; const r = stick.getBoundingClientRect(); sx = r.left + r.width / 2; sy = r.top + r.height / 2; e.preventDefault(); }, { passive: false });
     jet.addEventListener('touchstart', (e) => { first(); showTouch(); this.touch.jet = true; this.pressed.add('Space'); e.preventDefault(); }, { passive: false });
     jet.addEventListener('touchend', (e) => { this.touch.jet = false; e.preventDefault(); }, { passive: false });

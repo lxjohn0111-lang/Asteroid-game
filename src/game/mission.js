@@ -337,7 +337,7 @@ export class Mission {
     const up = it.pos.clone().normalize();
     this.audio.artifact(); this.audio.coin();
     this.fx.glow(it.pos.x, it.pos.y, 0.9, 3, tmpC.setRGB(1, 0.85, 0.4), 0.6, 3);
-    this.fx.flashLight(it.pos.x, it.pos.y, tmpC.setRGB(1, 0.8, 0.4), 40, 0.6, 8);
+    this.fx.flashLight(it.pos.x, it.pos.y, tmpC.setRGB(1, 0.8, 0.4), 20, 0.6, 8);
     this.fx.shockwave(it.pos.x, it.pos.y, 3, 0xffd36b, 0.5);
     const nCoins = 6 + tier * 5, nOre = 2 + tier * 2;
     for (let i = 0; i < nCoins; i++) {
@@ -807,7 +807,7 @@ export class Mission {
     this.core.group.visible = false;
     this.fx.explosion(0, 0, 4, new THREE.Color(0.4, 1, 1.2));
     this.fx.shockwave(0, 0, this.gen.R * 2.4, 0x9ff8ff, 1.2);
-    this.fx.flashLight(0, 0, new THREE.Color(0.5, 1, 1), 300, 1.5, this.gen.R * 3);
+    this.fx.flashLight(0, 0, new THREE.Color(0.5, 1, 1), 150, 1.5, this.gen.R * 3);
     const bonusOre = Math.min(40, 10 + this.level * 2);
     const table = ORE_TABLE[Math.min(7, this.gen.params.maxTier)];
     for (let i = 0; i < bonusOre; i++) {

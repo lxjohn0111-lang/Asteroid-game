@@ -174,8 +174,10 @@ body.is-touch .touch-controls.show { display: block; }
 .tc-bomb { right: 130px; bottom: 26px; width: 64px; height: 64px; font-size: 26px; }
 body.is-touch .dlg { bottom: auto; top: 90px; transform: translateY(-260%); }
 body.is-touch .dlg.show { transform: none; }
-body.is-touch .hud-bc { right: auto; left: 50%; transform: translateX(-50%); bottom: 10px; }
-body.is-touch .hint { top: auto; bottom: 96px; transform: translate(-50%, 14px); }
+body.is-touch .hud-bc { display: none; }
+body.is-touch .hint { top: auto; bottom: 190px; transform: translate(-50%, 14px); }
+.tc-bomb small { position: absolute; right: -4px; bottom: -4px; min-width: 26px; height: 26px; border-radius: 13px; background: #ff4f3a; color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+.tc-bomb.empty { opacity: .4; }
 body.is-touch .hint.show { transform: translate(-50%, 0); }
 
 
@@ -334,8 +336,17 @@ body.is-touch .hint.show { transform: translate(-50%, 0); }
   .depth { display: none; }
 }
 body.portrait .results { flex-direction: column; gap: 14px; overflow-y: auto; justify-content: flex-start; }
-body.portrait .paper { width: 86vw; } body.portrait .res-panel { width: 92vw; }
-body.portrait .paper-photo img { height: 110px; }
+body.portrait .paper { width: 74vw; padding: 10px 14px 12px; flex: 0 0 auto; } body.portrait .res-panel { width: 92vw; flex: 0 0 auto; padding: 16px 18px; }
+body.portrait .paper-photo img { height: 96px; }
+body.portrait .paper-cols, body.portrait .paper-cap { display: none; }
+body.portrait .paper-mast span { font-size: 22px; }
+body.portrait .paper-head { font-size: 18px; margin: 6px 0; }
+body.portrait .res-title { font-size: 38px; }
+body.portrait .res-rows .row { font-size: 15px; padding: 4px 0; }
+body.portrait .btn-settings { bottom: auto; top: 14px; left: auto; right: 14px; }
+body.portrait .res-stats { display: none; }
+body.portrait .paper-photo img { height: 78px; }
+body.portrait .results { padding: 12px; gap: 10px; }
 body.portrait .shop { padding: 8px; align-items: flex-end; }
 body.portrait .shop-panel { width: 100%; height: 66vh; }
 body.portrait .barry-bubble { top: 6%; left: 4%; font-size: 14px; }

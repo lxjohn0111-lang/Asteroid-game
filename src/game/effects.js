@@ -193,7 +193,7 @@ export class Effects {
     const n = Math.round(18 + radius * 10);
     for (let i = 0; i < n; i++) {
       const a = rand(0, Math.PI * 2), s = rand(2, 9) * radius * 0.6;
-      this.add.emit(x, y, rand(0.4, 1.6), Math.cos(a) * s, Math.sin(a) * s, rand(-2, 3), rand(0.25, 0.6), rand(0.5, 1.2) * radius * 0.5, 0.05, color.r * 3, color.g * 2.5, color.b * 2, 1, 0, 3, 0);
+      this.add.emit(x, y, rand(0.4, 1.6), Math.cos(a) * s, Math.sin(a) * s, rand(-2, 3), rand(0.25, 0.6), rand(0.5, 1.2) * radius * 0.5, 0.05, color.r * 2.2, color.g * 1.8, color.b * 1.5, 1, 0, 3, 0);
     }
     for (let i = 0; i < 10 + radius * 3; i++) {
       const a = rand(0, Math.PI * 2), s = rand(0.5, 3) * radius * 0.5;
@@ -203,9 +203,9 @@ export class Effects {
       const a = rand(0, Math.PI * 2), s = rand(6, 16);
       this.spark(x, y, 1.2, Math.cos(a) * s, Math.sin(a) * s, color, rand(0.3, 0.8), 0.14, 10);
     }
-    this.glow(x, y, 1.4, radius * 2.6, color, 0.35, 3);
+    this.glow(x, y, 1.4, radius * 2.2, color, 0.3, 2);
     this.shockwave(x, y, radius * 3.2, color.getHex(), 0.45);
-    this.flashLight(x, y, color, 60 * Math.min(2, radius / 2), 0.45, radius * 5);
+    this.flashLight(x, y, color, 22 * Math.min(2, radius / 2), 0.4, radius * 4);
   }
 
   update(dt) {

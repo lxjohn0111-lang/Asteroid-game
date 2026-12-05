@@ -142,7 +142,7 @@ export class WorldObjects {
         it.vel.copy(up).multiplyScalar(3);
         m.audio.artifact();
         m.fx.shockwave(it.pos.x, it.pos.y, 3, RARITY[it.rarity].color, 0.6);
-        m.fx.flashLight(it.pos.x, it.pos.y, new THREE.Color(RARITY[it.rarity].color), 30, 0.8, 8);
+        m.fx.flashLight(it.pos.x, it.pos.y, new THREE.Color(RARITY[it.rarity].color), 16, 0.8, 8);
         m.bark(pick(m.data.BARKS.artifact));
         m.say('artifact', { chance: 0.6, item: (m.data.ARTIFACTS.find((a) => a.key === it.art) || { name: 'thing' }).name });
         break;
