@@ -29,7 +29,7 @@ export function makeRockDetailTexture(size = 512) {
         }
       }
       const speck = hash2(x * 7 + 3, y * 13 + 1) > 0.985 ? 1 : 0;
-      const alb = 0.5 + base * 0.35 + fine * 0.18 - crackMask * 0.25 + speck * 0.18 + crater * 0.08;
+      const alb = 0.5 + base * 0.35 + fine * 0.18 - crackMask * 0.14 + speck * 0.18 + crater * 0.08;
       const rough = 0.5 + fine * 0.3 - speck * 0.3;
       const h = 0.5 + base * 0.25 + fine * 0.12 - crackMask * 0.22 + crater * 0.25;
       const i4 = (y * size + x) * 4;

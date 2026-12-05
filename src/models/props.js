@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { G, mesh, group, rockGeo, crystalGeo, radial } from './kit.js';
 import { M, shared, createJellyMaterial } from '../render/materials.js';
 import { Tex } from '../render/textures.js';
-import { Jelly } from './jelly.js';
+import { Jelly, flameMaterial } from './jelly.js';
 
 // ---------------------------------------------------------------- core -----
 export function buildCore() {
@@ -27,9 +27,9 @@ export function buildCore() {
         vec3 hot = mix(vec3(0.2, 0.9, 1.0), vec3(1.0, 0.35, 0.9), sw);
         hot = mix(hot, vec3(1.0, 0.25, 0.1), uDamage * 0.85);
         float cracks = smoothstep(0.47, 0.5, vn(vP * 7.0)) * smoothstep(0.53, 0.5, vn(vP * 7.0));
-        vec3 col = hot * (1.6 + sw * 2.0) + vec3(1.0, 0.9, 0.6) * cracks * uDamage * 10.0 + hot * fr * 2.5;
+        vec3 col = hot * (0.32 + sw * 0.55) + vec3(1.0, 0.9, 0.6) * cracks * uDamage * 3.5 + hot * fr * 1.1;
         col *= 1.0 + 0.2 * sin(uTime * (4.0 + uDamage * 18.0));
-        col += vec3(uFlash * 6.0);
+        col += hot * uFlash * (0.25 + fr * 1.4);
         gl_FragColor = vec4(col, 1.0);
       }`,
   });
@@ -39,7 +39,7 @@ export function buildCore() {
   const cage = new THREE.Group();
   const cageMat = M.metal(0x3a4048, 0.3);
   for (let i = 0; i < 3; i++) cage.add(mesh(G.torus(1.08, 0.06, 12, 48), cageMat, { r: [i * Math.PI / 3, i * 0.5, 0] }));
-  const ringGlow = M.glow(0x5ff6ff, 3);
+  const ringGlow = M.glow(0x5ff6ff, 1.5);
   for (let i = 0; i < 3; i++) cage.add(mesh(G.torus(1.08, 0.015, 6, 48), ringGlow, { r: [i * Math.PI / 3, i * 0.5, 0], s: 1.001, cast: false }));
   // crystal spikes
   const spikes = new THREE.Group();
@@ -52,10 +52,11 @@ export function buildCore() {
     spikes.add(s);
   }
   g.add(cage, spikes);
-  const light = new THREE.PointLight(0x66f0ff, 18, 9, 1.6);
+  const light = new THREE.PointLight(0x66f0ff, 2.2, 7, 2);
+  light.position.z = 0.6;
   g.add(light);
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: Tex.glow(), color: new THREE.Color(0.4, 1.4, 2.0), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-  halo.scale.setScalar(4.2);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: Tex.glow(), color: new THREE.Color(0.12, 0.42, 0.65), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  halo.scale.setScalar(2.8);
   g.add(halo);
   return { group: g, uniforms, cage, spikes, light, halo, orb };
 }
@@ -104,10 +105,10 @@ export function buildGas() {
   const mat = new THREE.MeshPhysicalMaterial({ color: 0x7dff4a, roughness: 0.05, transparent: true, opacity: 0.55, emissive: 0x2aff3a, emissiveIntensity: 0.9, clearcoat: 1, depthWrite: false });
   for (let i = 0; i < 6; i++) g.add(mesh(G.sphere(0.12 + (i % 3) * 0.07, 20, 16), mat, { p: [Math.cos(i * 1.7) * 0.22, 0.25 + Math.sin(i * 2.3) * 0.18, Math.sin(i * 1.7) * 0.12], cast: false }));
   g.add(mesh(G.sphere(0.3, 24, 18), mat, { p: [0, 0.25, 0], cast: false }));
-  const light = new THREE.PointLight(0x6dff4a, 3, 3, 2);
-  light.position.set(0, 0.3, 0.6);
-  g.add(light);
-  return { group: g };
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: Tex.glow(), color: new THREE.Color(0.4, 1.6, 0.3), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.6 }));
+  halo.scale.setScalar(1.6); halo.position.set(0, 0.25, 0.3);
+  g.add(halo);
+  return { group: g, halo };
 }
 
 // -------------------------------------------------------------- fuel -------
@@ -175,7 +176,7 @@ export function buildBomb() {
 // ------------------------------------------------------------ drop pod -----
 export function buildPod() {
   const g = new THREE.Group();
-  const shell = M.plastic(0xf2f4f7, 0.3), orange = M.plastic(0xff7a1a, 0.35);
+  const shell = M.plastic(0xc9ced6, 0.32), orange = M.plastic(0xff7a1a, 0.35);
   g.add(mesh(G.lathe('pod', [[0, 0], [0.55, 0.05], [0.7, 0.35], [0.66, 1.1], [0.45, 1.6], [0.2, 1.85], [0, 1.9]], 40), shell));
   g.add(mesh(G.torus(0.69, 0.05, 10, 40), orange, { p: [0, 0.35, 0], r: [Math.PI / 2, 0, 0] }));
   g.add(mesh(G.torus(0.6, 0.04, 10, 40), orange, { p: [0, 1.3, 0], r: [Math.PI / 2, 0, 0] }));
@@ -190,7 +191,10 @@ export function buildPod() {
   }
   const thruster = mesh(G.cyl(0.25, 0.35, 0.18, 20, true), M.darkMetal(), { p: [0, -0.05, 0] });
   g.add(thruster);
-  const flame = mesh(G.cone(0.3, 1.6, 20, 1, true), M.additive(0xff9a40, 0.8), { p: [0, -0.9, 0], r: [Math.PI, 0, 0], cast: false });
+  const fm = flameMaterial(new THREE.Color(1.0, 0.5, 0.15), true); fm.uniforms.uPower.value = 1;
+  const flame = new THREE.Group(); flame.position.set(0, -0.08, 0);
+  flame.add(mesh(G.cone(0.3, 1.8, 24, 1, true), fm, { p: [0, -0.9, 0], r: [Math.PI, 0, 0], cast: false }));
+  flame.add(mesh(G.cone(0.17, 1.0, 20, 1, true), fm, { p: [0, -0.5, 0], r: [Math.PI, 0, 0], cast: false }));
   g.add(flame);
   g.add(mesh(G.plane(0.5, 0.18), M.tex(Tex.label('JDF-01', '#f2f4f7', '#ff7a1a', 256, 96, 'bold 60px Arial Black'), 0.4), { p: [0, 0.62, 0.66], r: [-0.1, 0, 0], cast: false }));
   const beacon = mesh(G.sphere(0.06, 10, 8), M.glow(0xff3030, 4), { p: [0, 1.92, 0], cast: false });

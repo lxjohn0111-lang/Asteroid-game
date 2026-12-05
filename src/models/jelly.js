@@ -33,14 +33,14 @@ export function glassHelmetMaterial() {
   return m;
 }
 
-function flameMaterial(color = new THREE.Color(1.0, 0.55, 0.15)) {
+export function flameMaterial(color = new THREE.Color(1.0, 0.55, 0.15), invert = false) {
   return new THREE.ShaderMaterial({
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
     uniforms: { uTime: shared.time, uPower: { value: 0 }, uColor: { value: color } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: `uniform float uTime; uniform float uPower; uniform vec3 uColor; varying vec2 vUv;
       void main(){
-        float t = vUv.y; // 1 at nozzle (cone tip down)
+        float t = ${invert ? '1.0 - vUv.y' : 'vUv.y'}; // 1 at nozzle
         float flick = 0.75 + 0.25 * sin(uTime * 60.0 + vUv.x * 30.0) * sin(uTime * 37.0);
         float a = pow(t, 1.6) * flick * uPower;
         vec3 c = mix(uColor, vec3(1.0, 0.95, 0.8), pow(t, 4.0));

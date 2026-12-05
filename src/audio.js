@@ -258,6 +258,20 @@ export class AudioEngine {
     o.onended = () => { o.disconnect(); bp.disconnect(); g.disconnect(); };
   }
 
+  whaleSong() { // long, mournful, funny moan
+    if (!this.ctx) return;
+    const ctx = this.ctx; const now = ctx.currentTime;
+    const notes = [[0, 220, 160, 1.6], [1.5, 180, 260, 1.4], [3.0, 260, 140, 2.0]];
+    for (const [t, f0, f1, d] of notes) {
+      const o = ctx.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(f0, now + t); o.frequency.exponentialRampToValueAtTime(f1, now + t + d);
+      const v = ctx.createOscillator(); v.frequency.value = 5; const vg = ctx.createGain(); vg.gain.value = 8; v.connect(vg); vg.connect(o.frequency);
+      const g = ctx.createGain(); this._env(g, now + t, 0.3, 0.14, d);
+      o.connect(g); g.connect(this.sfx); if (this.verb) g.connect(this.verb.input);
+      o.start(now + t); v.start(now + t); o.stop(now + t + d + 0.2); v.stop(now + t + d + 0.2);
+    }
+  }
+
   // ---------- continuous loops (jetpack, beam, drill) ----------
   loop(name, on, intensity = 1) {
     if (!this.ctx) return;

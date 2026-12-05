@@ -59,14 +59,14 @@ export function createTerrainMaterial(detailTex, opts = {}) {
         float alb = mix(dtl.r, dtl2.r, 0.45);
         diffuseColor.rgb *= (0.5 + alb * 1.0);
         float crack = max(dtl.b, dtl2.b * 0.8);
-        diffuseColor.rgb *= 1.0 - crack * (0.22 + vDmg * 0.7);
+        diffuseColor.rgb *= 1.0 - crack * (0.1 + vDmg * 0.7);
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.15, 1.05, 0.9), vDmg * 0.4);`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         roughnessFactor = clamp(vSurf.x * (0.7 + dtl2.g * 0.6), 0.04, 1.0);`)
       .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
         metalnessFactor = vSurf.y;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        float hgt = dtl.a + dtl2.a * 0.45 - crack * (0.25 + vDmg * 0.8);
+        float hgt = dtl.a + dtl2.a * 0.45 - crack * (0.12 + vDmg * 0.8);
         vec2 dHdxy = vec2(dFdx(hgt), dFdy(hgt)) * uBump;
         normal = perturbNormalArbJ(-vViewPosition, normal, dHdxy, faceDirection);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>

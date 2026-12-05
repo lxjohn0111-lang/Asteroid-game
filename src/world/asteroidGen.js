@@ -13,7 +13,7 @@ const TIER_MAT = [0, MAT.regolith, MAT.stone, MAT.basalt, MAT.ironstone, MAT.obs
 export function missionParams(level) {
   const isBoss = level % 5 === 0;
   const R = Math.min(42, 11.5 + level * 1.55) * (isBoss ? 1.12 : 1);
-  const maxTier = Math.min(7, 2 + Math.floor((level - 1) / 2));
+  const maxTier = level === 1 ? 1 : Math.min(7, 2 + Math.floor((level - 1) / 2));
   const time = Math.min(210, 72 + level * 4.5 + (isBoss ? 20 : 0));
   return { R, maxTier, time, isBoss };
 }

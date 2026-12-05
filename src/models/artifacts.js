@@ -384,7 +384,7 @@ const B = {
   },
   spoon() {
     const handlePts = []; for (let i = 0; i <= 40; i++) { const t = i / 40; handlePts.push([t * 0.6 - 0.45, Math.sin(t * Math.PI * 6) * 0.015, Math.cos(t * Math.PI * 6) * 0.015]); }
-    const rainbow = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.05, iridescence: 1, iridescenceIOR: 2.2, iridescenceThicknessRange: [100, 800], envMapIntensity: 2.5, side: THREE.DoubleSide });
+    const rainbow = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.05, iridescence: 1, iridescenceIOR: 2.2, iridescenceThicknessMinimum: 100, iridescenceThicknessMaximum: 800, envMapIntensity: 2.5, side: THREE.DoubleSide });
     return group([
       mesh(P('infspoon', handlePts, 0.025, 80, 8), M.metal(0xd8dde6, 0.1)),
       mesh(G.custom('infbowl', () => new THREE.SphereGeometry(0.13, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), rainbow, { p: [0.25, 0, 0], s: [1.5, 0.35, 1] }),

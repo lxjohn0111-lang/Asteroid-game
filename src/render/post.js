@@ -69,7 +69,7 @@ export class Post {
     this.layerPass = new LayeredRenderPass(layers);
     this.composer.addPass(this.layerPass);
     const size = renderer.getSize(new THREE.Vector2());
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.62, 0.55, 0.78);
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.7, 0.5, 1.05);
     this.composer.addPass(this.bloom);
     this.output = new OutputPass();
     this.composer.addPass(this.output);
@@ -80,7 +80,7 @@ export class Post {
   }
   setQuality(q) {
     this.bloom.enabled = q !== 'low';
-    this.bloom.strength = q === 'high' ? 0.62 : 0.5;
+    this.bloom.strength = q === 'high' ? 0.7 : 0.55;
   }
   setSize(w, h, pr) {
     this.composer.setPixelRatio(pr);

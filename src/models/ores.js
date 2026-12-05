@@ -46,7 +46,7 @@ export function oreAssets() {
         break;
       case 'opal':
         geo = clean(new THREE.SphereGeometry(0.14, 24, 16)); geo.scale(1.25, 0.8, 0.9);
-        mat = new THREE.MeshPhysicalMaterial({ color, metalness: 0.1, roughness: 0.1, clearcoat: 1, iridescence: 1, iridescenceIOR: 2.0, iridescenceThicknessRange: [200, 900], envMapIntensity: 2.4, emissive: color.clone().multiplyScalar(o.emissive) });
+        mat = new THREE.MeshPhysicalMaterial({ color, metalness: 0.1, roughness: 0.1, clearcoat: 1, iridescence: 1, iridescenceIOR: 2.0, iridescenceThicknessMinimum: 200, iridescenceThicknessMaximum: 900, envMapIntensity: 2.4, emissive: color.clone().multiplyScalar(o.emissive) });
         break;
       case 'unob':
         geo = mergeGeometries([0, 1, 2, 3, 4].map((k) => place(crystalGeo(0.05, 0.3 + (k % 2) * 0.1, 5), [Math.cos(k * 1.3) * 0.04, -0.12, Math.sin(k * 1.3) * 0.04], [Math.cos(k * 1.3) * 0.5, 0, Math.sin(k * 1.3) * 0.5])));

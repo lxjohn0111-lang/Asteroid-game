@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Jellynauts — Dig Before Impact</title>
+  <meta name="description" content="A wobbly jelly astronaut must dig to the core of incoming asteroids and smash them before they hit Earth." />
+  <!-- CrazyGames SDK v3 -->
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #05060a; overflow: hidden; }
+    #loader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at 50% 60%, #1a2550 0%, #070914 60%, #020308 100%); color: #fff; font-family: 'Arial Black', Arial, sans-serif; transition: opacity .8s ease; }
+    #loader.gone { opacity: 0; pointer-events: none; }
+    #loader .logo { font-size: clamp(36px, 8vw, 88px); letter-spacing: 2px; color: #7dff5a; text-shadow: 0 6px 0 #1d6b12, 0 10px 30px rgba(110,240,74,.5); transform: rotate(-3deg); }
+    #loader .logo span { color: #fff; text-shadow: 0 6px 0 #555, 0 10px 30px rgba(255,255,255,.3); }
+    #loader .sub { margin-top: 6px; font-size: clamp(12px, 2vw, 18px); color: #ffcf3a; letter-spacing: 6px; }
+    #loader .blob { width: 90px; height: 80px; margin: 34px 0 20px; border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%; background: radial-gradient(circle at 35% 30%, #d6ffc8, #6ef04a 40%, #2e9a1a 100%);
+      box-shadow: inset -8px -10px 20px rgba(0,60,0,.45), 0 10px 30px rgba(110,240,74,.4); animation: wob 0.9s ease-in-out infinite; position: relative; }
+    #loader .blob::before, #loader .blob::after { content: ''; position: absolute; top: 26px; width: 16px; height: 20px; border-radius: 50%; background: #fff; box-shadow: inset 3px 3px 0 5px #1b2b5a; }
+    #loader .blob::before { left: 24px; } #loader .blob::after { right: 24px; }
+    @keyframes wob { 0%,100% { transform: scale(1.06, .94) translateY(4px); } 50% { transform: scale(.94, 1.08) translateY(-12px); } }
+    #loader .bar { width: min(420px, 70vw); height: 14px; border-radius: 10px; background: rgba(255,255,255,.1); overflow: hidden; border: 2px solid rgba(255,255,255,.15); }
+    #loader .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6ef04a, #ffe14d); transition: width .3s ease; }
+    #loader .ltxt { margin-top: 12px; font: 600 14px Arial, sans-serif; color: #aab6d8; }
+    canvas#game { position: fixed; inset: 0; display: block; touch-action: none; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="ui"></div>
+  <div id="transition"><div class="tr-t">MISSION</div><div class="tr-s">Launching drop pod…</div><div class="tr-tip"></div></div>
+  <div id="loader">
+    <div class="logo">JELLY<span>NAUTS</span></div>
+    <div class="sub">DIG BEFORE IMPACT</div>
+    <div class="blob"></div>
+    <div class="bar"><i></i></div>
+    <div class="ltxt">Loading…</div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
